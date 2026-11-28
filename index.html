@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101323;
+  color: white;
+}
+header {
+  padding: 22px;
+  background: #191f38;
+  text-align: center;
+}
+header h1 { color: #8b9cff; }
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: #202944;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+}
+button {
+  background: #6678ff;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 9px;
+  margin: 5px;
+}
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 9px;
+  border: 0;
+}
+#output {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>∞ Universal AI</h1>
+  <p>Your All-in-One AI Platform</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>AI Chat</h2>
+    <textarea id="question" placeholder="Ask Universal AI anything..."></textarea>
+    <button onclick="askAI()">Send</button>
+    <p id="output">Your response will appear here.</p>
+  </div>
+
+  <div class="card">
+    <h2>AI Image Generator</h2>
+    <input placeholder="Describe your image">
+    <button onclick="alert('AI image generation will be connected later!')">Generate Image</button>
+  </div>
+
+  <div class="card">
+    <h2>AI Video Generator</h2>
+    <input placeholder="Describe your video">
+    <button onclick="alert('AI video generation will be connected later!')">Generate Video</button>
+  </div>
+
+  <div class="card">
+    <h2>AI Tools</h2>
+    <button onclick="alert('More AI tools coming soon!')">Explore Tools</button>
+  </div>
+</main>
+
+<script>
+function askAI() {
+  const q = document.getElementById("question").value;
+  document.getElementById("output").innerText =
+    q ? "Your AI connection will be added in the next development step." :
+    "Please enter a question.";
+}
+</script>
+
+</body>
+</html>
