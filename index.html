@@ -92,6 +92,34 @@ function askAI() {
     "Please enter a question.";
 }
 </script>
+<script>
+document.querySelector(".card button").onclick = async function() {
+  let question = document.getElementById("question").value;
+  let output = document.getElementById("output");
 
+  if (!question.trim()) {
+    output.innerText = "Please type a question.";
+    return;
+  }
+
+  output.innerText = "Thinking...";
+
+  try {
+    let response = await fetch("https://royal-thunder-2a5e.tejurajareddy2.workers.dev/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({question: question})
+    });
+
+    let data = await response.json();
+    output.innerText = data.answer || data.error || "No answer received.";
+
+  } catch (error) {
+    output.innerText = "Connection failed. Please try again.";
+  }
+};
+</script>
 </body>
 </html>
